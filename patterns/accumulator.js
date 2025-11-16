@@ -5,7 +5,8 @@
  * @returns `0` if n is 0 or negative
  */
 export function sumToN(n) {
-  if (typeof n !== "number") return NaN;
+  if(typeof n !== "number") return NaN;
+  if(n <= 0) return 0;
 
   let sum = 0;
   for (let i = 1; i <= n; i++) {
@@ -22,7 +23,15 @@ export function sumToN(n) {
  * @returns `1` if n is 0
  */
 export function factorial(n) {
-  // TODO
+  if(typeof n !== "number") return NaN;
+  if(n < 0) return undefined;
+  if(n === 0) return 1;
+
+  let sum = 1;
+  for(let i = 1; i <= n; i++) {
+    sum *= i;
+  }
+  return sum;
 }
 
 /**
@@ -32,7 +41,14 @@ export function factorial(n) {
  * @returns `[]` if n is 0 or negative
  */
 export function buildNArray(n) {
-  // TODO
+  if(typeof n !== "number") return null;
+  if(n <= 0) return [];
+
+  const nArray = [];
+  for(let i = 1; i <= n; i++) {
+    nArray.push(i);
+  }
+  return nArray;
 }
 
 /**
@@ -40,7 +56,18 @@ export function buildNArray(n) {
  * @returns {string} the longest string in `strings`
  */
 export function getLongestString(strings) {
-  // TODO
+  if(typeof strings !== "object") return '';
+
+  let stringLength = 0;
+  let longString = '';
+  for(let i = 0; i < strings.length; i++) {
+    const thisStr = strings[i];
+    if(thisStr.length > stringLength) {
+      stringLength = thisStr.length;
+      longString = thisStr;
+    }
+  }
+  return longString;
 }
 
 /**
@@ -48,7 +75,11 @@ export function getLongestString(strings) {
  * @returns {number} the number of students present
  */
 export function countPresent(attendance) {
-  // TODO
+  let numTrue = 0;
+  for(let i = 0; i < attendance.length; i++) {
+    if(attendance[i]) numTrue++;
+  }
+  return numTrue;
 }
 
 /**
@@ -62,5 +93,22 @@ export function countPresent(attendance) {
  * @returns `null` if `dna` is not a string
  */
 export function complementDNA(dna) {
-  // TODO
+  if(typeof dna !== "string") return null;
+
+  let newDna = "";
+  for(let i = 0; i < dna.length; i++) {
+    const thisLetter = dna[i].toUpperCase()
+    if(thisLetter === "A") {
+      newDna += "T";
+    } else if(thisLetter === "T") {
+      newDna += "A";
+    } else if(thisLetter === "C") {
+      newDna += "G";
+    } else if(thisLetter === "G") {
+      newDna += "C";
+    } else {
+      newDna += "";
+    }
+  }
+  return newDna;
 }
