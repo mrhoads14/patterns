@@ -36,7 +36,18 @@ export function makeBoard(rows, cols) {
  * @returns `[]` if `size` is 0 or negative
  */
 export function makeTriangle(size) {
-  // TODO
+  if(typeof size !== "number") return null;
+  if(size <= 0) return [];
+
+  const tri = []
+  for(let i = 1; i <= size; i++) {
+    let row = [];
+    for(let j = 0; j < i; j++) {
+      row.push("-");
+    }
+    tri.push(row);
+  }
+  return tri;
 }
 
 /**
@@ -46,5 +57,15 @@ export function makeTriangle(size) {
  * @returns `0` if `letter is not a string
  */
 export function countLetter(words, letter) {
-  // TODO
+  if(typeof letter !== "string") return 0;
+
+  let numLetter = 0;
+  for(const word of words) {
+    for(let i = 0; i < word.length; i++) {
+      if(word[i] === letter) {
+        numLetter++;
+      }
+    }
+  }
+  return numLetter;
 }
